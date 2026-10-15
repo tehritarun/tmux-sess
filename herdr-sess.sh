@@ -5,7 +5,7 @@ DIRECTORY=""
 WORKSPACE_NAME=""
 WORKSPACE_ID=""
 ROOT_PANE_ID=""
-DEBUG=1
+DEBUG=0
 
 debug() {
     if [[ "$DEBUG" -eq 1 ]]; then
@@ -131,7 +131,7 @@ create-tab() {
 
 create-herdr-workspace() {
     debug "Creating herdr workspace: $WORKSPACE_NAME"
-    workspace_output=$(herdr workspace create --label "$WORKSPACE_NAME" --no-focus)
+    workspace_output=$(herdr workspace create --cwd "$DIRECTORY" --label "$WORKSPACE_NAME" --no-focus)
     WORKSPACE_ID=$(echo "$workspace_output" | jq -r '.result.workspace.workspace_id')
     ROOT_PANE_ID=$(echo "$workspace_output" | jq -r '.result.root_pane.pane_id')
 
