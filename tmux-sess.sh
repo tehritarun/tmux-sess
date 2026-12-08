@@ -3,6 +3,7 @@
 layout=$(cat ~/.config/tmux-sess/tmux-sess.json)
 DIRECTORY=""
 SESSION_NAME=""
+ACTIVE_WINDOW=""
 DEBUG=0
 
 debug() {
@@ -55,6 +56,7 @@ open-pane() {
 
 create-window() {
     window_name=$(echo "$1" | jq -r '.windowName')
+    isActive=$(echo "$1" | jq -r '.active')
     if [[ ! "$2" -eq 0 ]]; then
         debug "Creating New window"
         tmux new-window -t "$SESSION_NAME" -n "$window_name"
@@ -62,6 +64,14 @@ create-window() {
 
     debug "Renaming windows $window_name"
     tmux rename-window "$window_name"
+
+    debug "$window_name is active = $isActive"
+    if [ "$isActive" == "true" ]; then
+        debug "$window_name is active"
+        ACTIVE_WINDOW=$window_name
+    else
+        debug "$window_name is not active"
+    fi
 
     pane_count=$(echo "$1" | jq '.panes | length')
     for ((j = 0; j < pane_count; j++)); do
@@ -127,4 +137,5 @@ cd "$DIRECTORY" || exit 1
 create-tmux-session
 
 # Attach to tmux session
+tmux select-window -t "$SESSION_NAME:$ACTIVE_WINDOW"
 tmux attach-session -t "$SESSION_NAME"
