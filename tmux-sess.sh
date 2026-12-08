@@ -102,6 +102,11 @@ create-tmux-session() {
         win=$(echo "$selected_layout" | jq ".windows[$i]")
         create-window "$win" $i
     done
+
+    if [[ -n "$ACTIVE_WINDOW" ]]; then
+        debug "Focusing active window: $ACTIVE_WINDOW"
+        tmux select-window -t "$SESSION_NAME:$ACTIVE_WINDOW"
+    fi
 }
 
 # MAIN PROGRAM EXECUTION
@@ -137,5 +142,4 @@ cd "$DIRECTORY" || exit 1
 create-tmux-session
 
 # Attach to tmux session
-tmux select-window -t "$SESSION_NAME:$ACTIVE_WINDOW"
 tmux attach-session -t "$SESSION_NAME"

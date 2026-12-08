@@ -160,6 +160,7 @@ The configuration file contains a JSON object where keys are layout names and va
     "windows": [
       {
         "windowName": "Window Name",
+        "active": true,
         "panes": [
           {
             "orientation": "vertical",
@@ -181,6 +182,7 @@ The configuration file contains a JSON object where keys are layout names and va
 - **LayoutName**: A unique name for the layout (e.g., "Development", "Server").
 - **windows**: A list of window/tab objects.
   - **windowName**: The name of the window (tmux) or tab (herdr).
+  - **active**: (Optional) Set to `true` to select/focus this window (tmux) or tab (herdr) after session/workspace creation.
   - **panes**: A list of pane objects. The first pane is the root pane. Subsequent panes are splits from the previous one.
     - **orientation**: `vertical` or `horizontal`. Determines the split direction.
       - `vertical`: Split left/right
@@ -196,6 +198,7 @@ The configuration file contains a JSON object where keys are layout names and va
     "windows": [
       {
         "windowName": "Editor",
+        "active": true,
         "panes": [
           {
             "orientation": "vertical",

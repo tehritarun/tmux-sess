@@ -5,6 +5,7 @@ DIRECTORY=""
 WORKSPACE_NAME=""
 WORKSPACE_ID=""
 ROOT_PANE_ID=""
+ACTIVE_TAB_ID=""
 DEBUG=0
 
 debug() {
@@ -96,6 +97,7 @@ open-pane() {
 
 create-tab() {
     tab_name=$(echo "$1" | jq -r '.windowName')
+    isActive=$(echo "$1" | jq -r '.active')
     tab_index=$2
 
     if [[ $tab_index -eq 0 ]]; then
@@ -115,6 +117,14 @@ create-tab() {
 
         # Get the root pane from the tab creation response
         first_pane=$(echo "$tab_output" | jq -r '.result.root_pane.pane_id')
+    fi
+
+    debug "$tab_name is active = $isActive"
+    if [[ "$isActive" == "true" ]]; then
+        debug "$tab_name is active"
+        ACTIVE_TAB_ID="$tab_id"
+    else
+        debug "$tab_name is not active"
     fi
 
     debug "Tab ID: $tab_id, First pane: $first_pane"
@@ -168,6 +178,10 @@ create-herdr-workspace() {
 
     # Focus on the workspace
     herdr workspace focus "$WORKSPACE_ID"
+    if [[ -n "$ACTIVE_TAB_ID" ]]; then
+        debug "Focusing active tab: $ACTIVE_TAB_ID"
+        herdr tab focus "$ACTIVE_TAB_ID"
+    fi
     herdr
 }
 

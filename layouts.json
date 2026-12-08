@@ -3,6 +3,7 @@
     "windows": [
       {
         "windowName": "Task",
+        "active": true,
         "panes": [
           {
             "orientation": "vertical",
